@@ -1,0 +1,8 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY server.js .
+ARG GIT_SHA=dev
+ENV GIT_SHA=$GIT_SHA
+USER node
+EXPOSE 8080
+CMD ["node", "server.js"]
