@@ -24,3 +24,6 @@ jobs:
 
       - name: Run tests
         run: node --test
+
+      - name: docker build
+        run: docker build -t github-ci:${{ github.run_id }} --build-arg=${{ github.sha }} .
