@@ -27,3 +27,16 @@ jobs:
 
       - name: docker build
         run: docker build -t github-ci:${{ github.run_id }} --build-arg=${{ github.sha }} .
+
+  deploy:
+    runs-on: ubuntu-slim
+    needs: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: check files
+        run: tree
+
+      - name: cat
+        run: cat Dockerfile
