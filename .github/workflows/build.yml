@@ -31,18 +31,21 @@ jobs:
       - name: echo
         run: | 
           echo "${{ github.sha }}" > version.txt
-          ls
-          pwd
+      
+      - name: Upload version.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: version
+          path: version.txt
 
   deploy:
     runs-on: ubuntu-slim
     needs: build
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: check files
-        run: tree
+      - name: Download build artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: version
 
       - name: cat
-        run: cat 
+        run: cat version.txt
