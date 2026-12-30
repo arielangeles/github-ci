@@ -30,7 +30,7 @@ jobs:
         run: docker build -t github-ci:${{ github.run_id }} --build-arg GIT_SHA=${{ github.sha }} .
 
       - id: set-sha
-        run: echo "value=${{ github.sha}} >> $GITHUB_OUTPUT"
+        run: echo "value=${{ github.sha}}" >> "$GITHUB_OUTPUT"
 
       - name: echo
         run: |
