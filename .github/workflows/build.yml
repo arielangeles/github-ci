@@ -28,6 +28,9 @@ jobs:
       - name: docker build
         run: docker build -t github-ci:${{ github.run_id }} --build-arg=${{ github.sha }} .
 
+      - name: echo
+        run: echo "${{ github.sha }}" > version.txt
+
   deploy:
     runs-on: ubuntu-slim
     needs: build
@@ -39,4 +42,4 @@ jobs:
         run: tree
 
       - name: cat
-        run: cat Dockerfile
+        run: cat version.txt
