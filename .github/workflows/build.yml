@@ -12,13 +12,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    outputs:
+      sha: ${{ steps.set-sha.outputs.value }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Use Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
           node-version: "24.x"
 
@@ -26,17 +27,35 @@ jobs:
         run: node --test
 
       - name: docker build
-        run: docker build -t github-ci:${{ github.run_id }} --build-arg=${{ github.sha }} .
+        run: docker build -t github-ci:${{ github.run_id }} --build-arg GIT_SHA=${{ github.sha }} .
+
+      - id: set-sha
+        run: echo "value=${{ github.sha}}" >> "$GITHUB_OUTPUT"
+
+      - name: echo
+        run: |
+          echo "${{ github.sha }}" > version.txt
+
+      - name: Upload version artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: version
+          path: version.txt
 
   deploy:
+    if: ${{ github.event_name != 'pull_request' && github.ref_name == 'main' }}
     runs-on: ubuntu-slim
     needs: build
+    env:
+      GIT_SHA: ${{ needs.build.outputs.sha }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: check files
-        run: tree
+      - name: Download version artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: version
 
       - name: cat
-        run: cat Dockerfile
+        run: cat version.txt
+
+      - name: echo
+        run: echo "GIT_SHA = $GIT_SHA"
