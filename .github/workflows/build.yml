@@ -55,7 +55,7 @@ jobs:
           name: version
 
       - name: cat
-        run: cat version.txt
+        run: cat version.txtt
 
       - name: echo
         run: echo "GIT_SHA = $GIT_SHA"
