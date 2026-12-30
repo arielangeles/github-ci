@@ -1,4 +1,4 @@
-name: Test CI
+name: CI Build
 
 on:
   push:
@@ -30,6 +30,7 @@ jobs:
         run: docker build -t github-ci:${{ github.run_id }} --build-arg GIT_SHA=${{ github.sha }} .
 
       - id: set-sha
+        name: Set SHA value
         run: echo "value=${{ github.sha}}" >> "$GITHUB_OUTPUT"
 
       - name: echo
@@ -58,4 +59,4 @@ jobs:
         run: cat version.txt
 
       - name: echo
-        run: echo "GIT_SHA = $GIT_SHA"
+        run: echo "GIT_SHA = $GIT_SHA" >> $GITHUB_STEP_SUMMARY
