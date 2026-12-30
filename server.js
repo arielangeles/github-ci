@@ -2,7 +2,7 @@ const http = require("node:http");
 
 const server = http.createServer((req, res) => {
   const routes = {
-    "/healthz": { status: "not-ok" },
+    "/healthz": { status: "ok" },
     "/version": { sha: process.env.GIT_SHA || "dev" },
   };
   const body = routes[req.url];
