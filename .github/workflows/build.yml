@@ -38,7 +38,7 @@ jobs:
           echo "${{ github.sha }}" > version.txt
 
       - name: Upload version artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: version
           path: version.txt
@@ -51,7 +51,7 @@ jobs:
       GIT_SHA: ${{ needs.build.outputs.sha }}
     steps:
       - name: Download version artifact
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: version
 
