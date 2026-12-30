@@ -26,7 +26,7 @@ jobs:
         run: node --test
 
       - name: docker build
-        run: docker build -t github-ci:${{ github.run_id }} --build-arg=${{ github.sha }} .
+        run: docker build -t github-ci:${{ github.run_id }} --build-arg GIT_SHA=${{ github.sha }} .
 
       - name: echo
         run: | 
