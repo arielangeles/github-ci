@@ -12,8 +12,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -40,6 +38,7 @@ jobs:
           path: version.txt
 
   deploy:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-slim
     needs: build
     steps:
